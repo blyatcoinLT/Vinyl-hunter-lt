@@ -283,4 +283,29 @@ def main():
     print("Errors:", errors)
 
 if __name__ == "__main__":
+    try:
+        url = "https://vinilonamai.lt/?product_cat=lpnew-liet"
+        robots = RobotFileParser()
+        robots.set_url("https://vinilonamai.lt/robots.txt")
+        robots.read()
+
+        if not robots.can_fetch("VinylHunterLT", url):
+            raise RuntimeError("Robots.txt riboja prieiga")
+
+        request = Request(url, headers={
+            "User-Agent": "VinylHunterLT/0.4"
+        })
+
+        with urlopen(request, timeout=30) as response:
+            page = response.read().decode(
+                "utf-8", errors="replace"
+            )
+            print("VINILO NAMAI HTTP:", response.status)
+            print("HTML SIZE:", len(page))
+            print("PRODUCT CLASS:", "type-product" in page)
+            print("PRICE CLASS:", "woocommerce-Price-amount" in page)
+
+    except Exception as error:
+        print("HTML TEST ERROR:", str(error))
+
     main()
