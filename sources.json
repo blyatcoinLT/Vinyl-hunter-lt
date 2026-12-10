@@ -3,6 +3,12 @@
     "name": "Vinilo namai",
     "url": "https://vinilonamai.lt/?product_cat=lpnew-liet",
     "type": "nauji",
+    "enabled": false
+  },
+  {
+    "name": "Vinilo zona",
+    "url": "https://vinilozona.lt/?product_cat=lietuviska",
+    "type": "nepatikslinta",
     "enabled": true
   }
 ]
