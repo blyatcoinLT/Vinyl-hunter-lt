@@ -1,1 +1,175 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#141414">
+<title>Vinyl Hunter LT</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#141414;
+color:#fff;
+font-family:Arial,sans-serif;
+}
+header{
+padding:26px 18px;
+border-bottom:1px solid #333;
+}
+h1{color:#dfb875;font-size:26px;margin:0}
+.subtitle{color:#aaa;font-size:13px}
+nav{
+display:flex;
+gap:7px;
+padding:15px;
+overflow:auto;
+}
+button{
+background:#292929;
+color:white;
+border:0;
+padding:12px;
+border-radius:10px;
+cursor:pointer;
+}
+button.active{
+background:#dfb875;
+color:#141414;
+}
+main{padding:16px}
+.record{
+background:#222;
+border:1px solid #333;
+border-radius:16px;
+padding:18px;
+margin-bottom:14px;
+}
+.price{
+color:#dfb875;
+font-size:25px;
+font-weight:bold;
+}
+small{color:#aaa}
+.disc{
+width:75px;
+height:75px;
+border-radius:50%;
+background:repeating-radial-gradient(
+circle,#111 0px,#333 2px,#111 4px);
+display:grid;
+place-items:center;
+float:left;
+margin-right:15px;
+}
+.disc:after{
+content:"";
+width:23px;
+height:23px;
+border-radius:50%;
+background:#dfb875;
+}
+footer{
+text-align:center;
+padding:20px;
+color:#888;
+font-size:12px;
+}
+input{
+width:100%;
+padding:14px;
+border:1px solid #444;
+border-radius:10px;
+background:#222;
+color:white;
+font-size:16px;
+}
+</style>
+</head>
+<body>
 
+<header>
+<h1>◉ VINYL HUNTER LT</h1>
+<p class="subtitle">Nepraleisk savo plokštelės</p>
+</header>
+
+<nav>
+<button class="active" onclick="show('visi',this)">Visi</button>
+<button onclick="show('nauji',this)">Nauji</button>
+<button onclick="show('naudoti',this)">Naudoti</button>
+<button onclick="show('anonsai',this)">Anonsai</button>
+</nav>
+
+<main>
+<input id="search" placeholder="Ieškoti atlikėjo ar albumo..." oninput="render()">
+<p><small>Bandomoji versija · Pavyzdiniai duomenys</small></p>
+<div id="results"></div>
+</main>
+
+<footer>
+VINYL HUNTER LT © 2026<br>
+Versija 0.1
+</footer>
+
+<script>
+const records=[
+{
+artist:"Jovani",
+album:"Dažniai",
+price:"29,99 €",
+type:"nauji",
+label:"Nauja plokštelė"
+},
+{
+artist:"Lilas ir Innomine",
+album:"2009–2020 LIVE",
+price:"55,00 €",
+type:"naudoti",
+label:"Naudota · 2LP"
+},
+{
+artist:"Būsimas leidimas",
+album:"Naujo albumo anonsas",
+price:"Data tikslinama",
+type:"anonsai",
+label:"Anonsas"
+}
+];
+
+let category="visi";
+
+function show(type,button){
+category=type;
+document.querySelectorAll("nav button")
+.forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+render();
+}
+
+function render(){
+const q=document.getElementById("search")
+.value.toLowerCase();
+
+const items=records.filter(r=>
+(category==="visi"||r.type===category)
+&&(r.artist+" "+r.album).toLowerCase().includes(q)
+);
+
+document.getElementById("results").innerHTML=
+items.map(r=>`
+<div class="record">
+<div class="disc"></div>
+<small>${r.label}</small>
+<h3>${r.artist}</h3>
+<p>${r.album}</p>
+<div class="price">${r.price}</div>
+</div>
+`).join("")||"<p>Plokštelių nerasta.</p>";
+}
+
+render();
+</script>
+
+</body>
+</html>
