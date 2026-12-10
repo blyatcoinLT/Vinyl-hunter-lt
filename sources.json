@@ -8,6 +8,8 @@
   {
     "name": "Vinilo zona",
     "url": "https://vinilozona.lt/?product_cat=lietuviska",
+    "category_id": 19,
+    "country_group": "lt",
     "type": "nepatikslinta",
     "enabled": true
   }
