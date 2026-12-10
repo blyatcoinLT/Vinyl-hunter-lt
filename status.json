@@ -1,16 +1,12 @@
 {
-  "last_check": "2026-12-10T20:19:27.808424+00:00",
-  "total_records": 146,
-  "new_records": 0,
-  "lithuanian_records": 146,
+  "last_check": "2026-12-10T20:28:24.655606+00:00",
+  "total_records": 234,
+  "new_records": 88,
+  "lithuanian_records": 234,
   "checked_sources": [
+    "Vinilo namai",
     "Vinilo zona"
   ],
-  "errors": [
-    {
-      "source": "Vinilo namai",
-      "error": "Expecting value: line 1 column 1 (char 0)"
-    }
-  ],
+  "errors": [],
   "mode": "live"
 }
