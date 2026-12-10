@@ -46,8 +46,164 @@ def attribute(product, taxonomy):
                 for t in attr.get("terms", [])
             )
     return ""
+def check_html_source(source):
+    from html.parser import HTMLParser
+    from urllib.parse import urljoin
 
+    class ProductParser(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.products = []
+            self.current = None
+            self.next_url = None
+
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            classes = a.get("class", "").split()
+
+            if tag == "a" and "next" in classes:
+                self.next_url = a.get("href")
+
+            if tag == "li" and "type-product" in classes:
+                self.current = {
+                    "classes": classes,
+                    "text": [],
+                    "url": "",
+                    "image": ""
+                }
+
+            if self.current is not None:
+                if tag == "a" and not self.current["url"]:
+                    self.current["url"] = a.get("href", "")
+
+                if tag == "img" and not self.current["image"]:
+                    self.current["image"] = (
+                        a.get("data-src") or a.get("src", "")
+                    )
+
+        def handle_data(self, data):
+            if self.current is not None:
+                text = clean(data)
+                if text:
+                    self.current["text"].append(text)
+
+        def handle_endtag(self, tag):
+            if tag == "li" and self.current is not None:
+                self.products.append(self.current)
+                self.current = None
+
+    url = source["url"]
+    parsed = urlparse(url)
+    base = f"{parsed.scheme}://{parsed.netloc}"
+
+    robots = RobotFileParser()
+    robots.set_url(base + "/robots.txt")
+    robots.read()
+
+    results = []
+    seen = set()
+    visited = set()
+
+    for page_number in range(20):
+        if url in visited:
+            raise RuntimeError("Kartojasi puslapis")
+
+        visited.add(url)
+
+        if not robots.can_fetch("VinylHunterLT", url):
+            raise RuntimeError("Robots.txt riboja prieiga")
+
+        time.sleep(2)
+
+        request = Request(url, headers={
+            "User-Agent": "VinylHunterLT/0.4",
+            "Accept": "text/html"
+        })
+
+        with urlopen(request, timeout=30) as response:
+            page = response.read().decode(
+                "utf-8", errors="replace"
+            )
+
+        parser = ProductParser()
+        parser.feed(page)
+
+        if not parser.products:
+            raise RuntimeError("HTML produktai nerasti")
+
+        for p in parser.products:
+            text = " ".join(p["text"])
+
+            if "PARDUOTA" in text.upper():
+                continue
+
+            if "instock" not in p["classes"]:
+                continue
+
+            if not p["url"] or not p["text"]:
+                continue
+
+            prices = re.findall(
+                r"(\d+(?:[.,]\d{2})?)\s*€|€\s*(\d+(?:[.,]\d{2})?)",
+                text
+            )
+
+            if not prices:
+                continue
+
+            amount = float(
+                (prices[-1][0] or prices[-1][1])
+                .replace(",", ".")
+            )
+
+            link = urljoin(url, p["url"])
+            key = source["name"] + ":" + link
+
+            if key in seen:
+                continue
+
+            seen.add(key)
+
+            name = p["text"][0]
+
+            parts = re.split(
+                r"\s+[–—-]\s+", name, maxsplit=1
+            )
+
+            results.append({
+                "id": key,
+                "artist": parts[0],
+                "album": parts[1] if len(parts) > 1 else "",
+                "price": f"{amount:.2f} €",
+                "price_value": amount,
+                "type": "nauji",
+                "label": "Nauja plokštelė",
+                "country_group": "lt",
+                "condition": "",
+                "sleeve_condition": "",
+                "year": "",
+                "record_label": "",
+                "source": source["name"],
+                "url": link,
+                "image": urljoin(url, p["image"])
+                if p["image"] else ""
+            })
+
+        if not parser.next_url:
+            break
+
+        url = urljoin(url, parser.next_url)
+
+    else:
+        raise RuntimeError("Pasiekta puslapiu riba")
+
+    if not results:
+        raise RuntimeError("Tinkamu pasiulymu nerasta")
+
+    return results
 def check_source(source):
+    if source["name"] == "Vinilo namai":
+        return check_html_source(source)
     parsed = urlparse(source["url"])
     base = f"{parsed.scheme}://{parsed.netloc}"
     api = base + "/wp-json/wc/store/v1"
