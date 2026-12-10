@@ -1,0 +1,39 @@
+name: Vinyl Hunter LT
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vinyl-hunter
+  cancel-in-progress: false
+
+jobs:
+  hunt:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download files
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Vinyl Hunter
+        run: python hunter.py
+
+      - name: Save results
+        run: |
+          git config user.name "Vinyl Hunter LT"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add records.json status.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update vinyl search"
+            git push
+          fi
