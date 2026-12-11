@@ -37,7 +37,7 @@ class ProductParser(HTMLParser):
             self.current["name"] = a.get("title", "")
 
         if tag == "img" and "bomba-product-cover-img" in classes:
-            self.current["image"] = a.get("src", "")
+            self.current["image"] = a.get("src", "").replace(".jpg", ".webp")
 
         if tag == "button" and a.get("data-button-action") == "add-to-cart":
             self.current["price"] = a.get("data-ga4-price", "")
