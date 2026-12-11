@@ -201,7 +201,105 @@ def check_html_source(source):
         raise RuntimeError("Tinkamu pasiulymu nerasta")
 
     return results
+def check_imuzika(source):
+    from html.parser import HTMLParser
+    from urllib.parse import urljoin
+
+    class Parser(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.items = []
+            self.item = None
+            self.depth = 0
+            self.capture = None
+            self.next_url = None
+
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            classes = a.get("class", "").split()
+            if tag == "a" and ("next" in classes or a.get("rel") == "next"):
+                self.next_url = a.get("href")
+            if tag == "article" and "product-miniature" in classes:
+                self.item = {"name": "", "url": "", "image": "", "price": "", "text": ""}
+                self.depth = 1
+            elif tag == "article" and self.item is not None:
+                self.depth += 1
+            if self.item is None:
+                return
+            if "product-title" in classes:
+                self.capture = "name"
+            if tag == "a" and self.capture == "name":
+                self.item["url"] = a.get("href", "")
+            if tag == "img" and not self.item["image"]:
+                self.item["image"] = a.get("data-src") or a.get("src", "")
+            if "price" in classes or "product-price" in classes:
+                self.capture = "price"
+                if a.get("content"):
+                    self.item["price"] = a["content"]
+
+        def handle_data(self, data):
+            if self.item is not None:
+                self.item["text"] += " " + data
+                if self.capture:
+                    self.item[self.capture] += data
+
+        def handle_endtag(self, tag):
+            if tag in ("h2", "h3", "h4", "span", "a"):
+                self.capture = None
+            if tag == "article" and self.item is not None:
+                self.depth -= 1
+                if self.depth == 0:
+                    self.items.append(self.item)
+                    self.item = None
+
+    url = source["url"]
+    robots = RobotFileParser()
+    robots.set_url("https://www.imuzika.lt/robots.txt")
+    robots.read()
+    results = []
+    seen = set()
+    visited = set()
+    for page in range(1, 21):
+        if url in visited or not robots.can_fetch("VinylHunterLT", url):
+            raise RuntimeError("Kartojasi puslapis arba robots.txt riboja prieiga")
+        visited.add(url)
+        time.sleep(2)
+        with urlopen(Request(url, headers={"User-Agent": "VinylHunterLT/0.4", "Accept": "text/html"}), timeout=30) as response:
+            raw = response.read().decode("utf-8", errors="replace")
+        parser = Parser()
+        parser.feed(raw)
+        print("IMUZIKA PAGE", page, "PRODUCTS", len(parser.items))
+        if not parser.items:
+            raise RuntimeError("iMuzika: produktai nerasti")
+        for p in parser.items:
+            name = clean(p["name"])
+            if any(x in p["text"].upper() for x in ("IŠPARDUOTA", "NETURIME", "PARDUOTA", "OUT OF STOCK")):
+                continue
+            match = re.search(r"(\d+(?:[.,]\d{2})?)", p["price"])
+            if not name or not p["url"] or not match:
+                raise RuntimeError("iMuzika: nepavyko nuskaityti produkto pavadinimo, kainos arba nuorodos")
+            amount = float(match.group(1).replace(",", "."))
+            link = urljoin(url, p["url"])
+            key = source["name"] + ":" + link
+            if key in seen:
+                continue
+            seen.add(key)
+            parts = re.split(r":\s*|\s+[–—-]\s+", name, maxsplit=1)
+            results.append({"id": key, "artist": parts[0], "album": parts[1] if len(parts)>1 else "", "price": f"{amount:.2f} €", "price_value": amount, "type": "nauji", "label": "Nauja plokštelė", "country_group": "lt", "condition": "", "sleeve_condition": "", "year": "", "record_label": "", "source": source["name"], "url": link, "image": urljoin(url, p["image"]) if p["image"] else ""})
+        if not parser.next_url:
+            if len(parser.items) >= 36:
+                raise RuntimeError("iMuzika: nepatvirtinta katalogo pabaiga")
+            break
+        url = urljoin(url, parser.next_url)
+    else:
+        raise RuntimeError("iMuzika: pasiekta puslapiu riba")
+    if not results:
+        raise RuntimeError("iMuzika: tinkamu pasiulymu nerasta")
+    return results
+
 def check_source(source):
+    if source["name"] == "iMuzika":
+        return check_imuzika(source)
     if source["name"] == "Vinilo namai":
         return check_html_source(source)
     parsed = urlparse(source["url"])
@@ -439,29 +537,4 @@ def main():
     print("Errors:", errors)
 
 if __name__ == "__main__":
-    try:
-        url = "https://vinilonamai.lt/?product_cat=lpnew-liet"
-        robots = RobotFileParser()
-        robots.set_url("https://vinilonamai.lt/robots.txt")
-        robots.read()
-
-        if not robots.can_fetch("VinylHunterLT", url):
-            raise RuntimeError("Robots.txt riboja prieiga")
-
-        request = Request(url, headers={
-            "User-Agent": "VinylHunterLT/0.4"
-        })
-
-        with urlopen(request, timeout=30) as response:
-            page = response.read().decode(
-                "utf-8", errors="replace"
-            )
-            print("VINILO NAMAI HTTP:", response.status)
-            print("HTML SIZE:", len(page))
-            print("PRODUCT CLASS:", "type-product" in page)
-            print("PRICE CLASS:", "woocommerce-Price-amount" in page)
-
-    except Exception as error:
-        print("HTML TEST ERROR:", str(error))
-
     main()
