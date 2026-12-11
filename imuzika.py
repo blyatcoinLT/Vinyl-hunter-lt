@@ -1,23 +1,44 @@
 from urllib.request import Request, urlopen
-from urllib.error import HTTPError
+from urllib.robotparser import RobotFileParser
+import time
 
-url = "https://www.imuzika.lt/robots.txt"
+BASE = "https://www.imuzika.lt"
+AGENT = "VinylHunterLT/0.5"
 
-try:
+
+def fetch(url):
     request = Request(url, headers={
-        "User-Agent": "VinylHunterLT/0.5"
+        "User-Agent": AGENT
     })
 
     with urlopen(request, timeout=30) as response:
-        print("HTTP STATUS:", response.status)
-        print("FINAL URL:", response.geturl())
-        print(response.read().decode(
+        print("HTTP:", response.status)
+        return response.read().decode(
             "utf-8", errors="replace"
-        )[:3000])
+        )
 
-except HTTPError as error:
-    print("HTTP ERROR:", error.code)
-    print("REASON:", error.reason)
 
-except Exception as error:
-    print("ERROR:", repr(error))
+robots = RobotFileParser()
+robots.set_url(BASE + "/robots.txt")
+robots.parse(fetch(BASE + "/robots.txt").splitlines())
+
+for number in range(1, 4):
+    url = BASE + "/27-lp"
+
+    if number > 1:
+        url += f"?page={number}"
+
+    print("PAGE:", number)
+    print("URL:", url)
+
+    allowed = robots.can_fetch(AGENT, url)
+    print("ALLOWED:", allowed)
+
+    if not allowed:
+        raise RuntimeError("Robots.txt riboja prieiga")
+
+    time.sleep(3)
+    page = fetch(url)
+
+    print("HTML SIZE:", len(page))
+    print("PRODUCTS:", page.count("product-miniature"))
