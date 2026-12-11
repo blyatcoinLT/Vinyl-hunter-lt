@@ -2,7 +2,7 @@ name: Vinyl Hunter LT
 
 on:
   schedule:
-    - cron: '7,37 * * * *'
+    - cron: '15,45 * * * *'
   workflow_dispatch:
 
 permissions:
