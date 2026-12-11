@@ -42,3 +42,5 @@ for number in range(1, 4):
 
     print("HTML SIZE:", len(page))
     print("PRODUCTS:", page.count("product-miniature"))
+pos = page.find("product-miniature")
+print(page[max(0, pos - 300):pos + 12000])
