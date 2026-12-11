@@ -1,5 +1,23 @@
 [
   {
+    "id": "Vinilo namai:https://vinilonamai.lt/?product=mino-vinilo",
+    "artist": "MINO",
+    "album": "VINILO",
+    "price": "35.00 €",
+    "price_value": 35.0,
+    "type": "nauji",
+    "label": "Nauja plokštelė",
+    "country_group": "lt",
+    "condition": "",
+    "sleeve_condition": "",
+    "year": "",
+    "record_label": "",
+    "source": "Vinilo namai",
+    "url": "https://vinilonamai.lt/?product=mino-vinilo",
+    "image": "https://vinilonamai.lt/wp-content/uploads/2026/11/LPNLT89-300x300.jpeg",
+    "first_seen": "2026-12-11T11:08:48.036706+00:00"
+  },
+  {
     "id": "Vinilo namai:https://vinilonamai.lt/?product=16hz-30-geriausios-dainos",
     "artist": "16HZ",
     "album": "30! GERIAUSIOS DAINOS",
