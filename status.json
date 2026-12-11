@@ -1,17 +1,12 @@
 {
-  "last_check": "2026-12-11T11:08:48.036706+00:00",
+  "last_check": "2026-12-11T11:27:43.611057+00:00",
   "total_records": 235,
-  "new_records": 1,
+  "new_records": 0,
   "lithuanian_records": 235,
   "checked_sources": [
     "Vinilo namai",
     "Vinilo zona"
   ],
-  "errors": [
-    {
-      "source": "iMuzika",
-      "error": "Kartojasi puslapis arba robots.txt riboja prieiga"
-    }
-  ],
+  "errors": [],
   "mode": "live"
 }
