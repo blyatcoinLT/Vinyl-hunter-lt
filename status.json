@@ -1,11 +1,12 @@
 {
-  "last_check": "2026-12-11T11:27:43.611057+00:00",
-  "total_records": 235,
-  "new_records": 0,
-  "lithuanian_records": 235,
+  "last_check": "2026-12-11T11:55:06.842614+00:00",
+  "total_records": 369,
+  "new_records": 134,
+  "lithuanian_records": 369,
   "checked_sources": [
     "Vinilo namai",
-    "Vinilo zona"
+    "Vinilo zona",
+    "iMuzika"
   ],
   "errors": [],
   "mode": "live"
