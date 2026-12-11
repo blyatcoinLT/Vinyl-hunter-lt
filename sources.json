@@ -13,5 +13,12 @@
     "country_group": "lt",
     "type": "nepatikslinta",
     "enabled": true
+  },
+  {
+    "name": "iMuzika",
+    "url": "https://www.imuzika.lt/27-lp",
+    "country_group": "lt",
+    "type": "nauji",
+    "enabled": false
   }
 ]
