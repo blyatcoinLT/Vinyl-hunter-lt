@@ -202,6 +202,9 @@ def check_html_source(source):
 
     return results
 def check_source(source):
+    if source["name"] == "iMuzika":
+        from imuzika import check_imuzika
+        return check_imuzika(source)
     if source["name"] == "Vinilo namai":
         return check_html_source(source)
     parsed = urlparse(source["url"])
