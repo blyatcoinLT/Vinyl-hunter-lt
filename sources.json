@@ -1,3 +1,4 @@
+
 [
   {
     "name": "Vinilo namai",
@@ -17,6 +18,14 @@
   {
     "name": "iMuzika",
     "url": "https://www.imuzika.lt/27-lp",
+    "country_group": "lt",
+    "type": "nauji",
+    "enabled": true
+  },
+  {
+    "name": "LPManija",
+    "url": "https://www.lpmanija.lt/vinilines-ploksteles/lp-lietuviskos/",
+    "category_id": 29,
     "country_group": "lt",
     "type": "nauji",
     "enabled": true
