@@ -41,4 +41,5 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add foreign_records.json
           git diff --cached --quiet || git commit -m "Update foreign vinyl records"
+          git pull --rebase origin main
           git push
