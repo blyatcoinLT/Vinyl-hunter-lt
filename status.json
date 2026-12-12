@@ -1,17 +1,13 @@
 {
-  "last_check": "2026-12-12T10:59:51.509959+00:00",
-  "total_records": 368,
+  "last_check": "2026-12-12T11:15:48.171588+00:00",
+  "total_records": 367,
   "new_records": 0,
-  "lithuanian_records": 368,
+  "lithuanian_records": 367,
   "checked_sources": [
     "Vinilo namai",
-    "Vinilo zona"
+    "Vinilo zona",
+    "iMuzika"
   ],
-  "errors": [
-    {
-      "source": "iMuzika",
-      "error": "HTTP Error 403: Forbidden"
-    }
-  ],
+  "errors": [],
   "mode": "live"
 }
