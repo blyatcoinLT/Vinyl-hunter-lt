@@ -1,7 +1,7 @@
 name: Vinyl Hunter LT
 
 on:
-   workflow_dispatch:
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -17,6 +17,9 @@ jobs:
     steps:
       - name: Download files
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -24,7 +27,9 @@ jobs:
           python-version: '3.12'
 
       - name: Run Vinyl Hunter
-        run: python hunter.py
+        run: |
+          git pull --ff-only origin main
+          python -u hunter.py
 
       - name: Save results and history
         run: |
@@ -34,5 +39,5 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Update vinyl search and history"
             git pull --rebase origin main
-            git push
+            git push origin main
           fi
