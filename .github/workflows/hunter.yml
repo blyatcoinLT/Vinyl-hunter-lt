@@ -33,5 +33,6 @@ jobs:
           git add records.json status.json history.json
           if ! git diff --cached --quiet; then
             git commit -m "Update vinyl search and history"
+            git pull --rebase origin main
             git push
           fi
