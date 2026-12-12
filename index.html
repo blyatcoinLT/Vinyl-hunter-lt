@@ -237,7 +237,46 @@ base+"records.json",{cache:"no-store"}
 
 if(!response.ok)throw Error("Duomenys nepasiekiami");
 
-records=await response.json();
+const mainRecords=await response.json();
+
+let foreignRecords=[];
+let foreignCheck="";
+let foreignError=false;
+
+try{
+const fr=await fetch(
+base+"foreign_records.json",{cache:"no-store"}
+);
+
+if(!fr.ok)throw Error("Užsienio duomenys nepasiekiami");
+
+const f=await fr.json();
+
+if(!Array.isArray(f.records))
+throw Error("Netinkami užsienio duomenys");
+
+foreignRecords=f.records;
+foreignCheck=f.last_check;
+
+}catch(e){
+foreignError=true;
+foreignRecords=records.filter(
+r=>r.country_group==="foreign"
+);
+}
+
+const merged=new Map();
+
+for(const r of foreignRecords){
+merged.set(r.id,r);
+}
+
+for(const r of mainRecords){
+merged.set(r.id,r);
+}
+
+records=Array.from(merged.values());
+
 render();
 
 const sr=await fetch(
@@ -249,10 +288,15 @@ if(!sr.ok)throw Error("Būsena nepasiekiama");
 const s=await sr.json();
 
 document.getElementById("status").textContent=
-"Paskutinis tikrinimas: "+
+"LT tikrinimas: "+
 new Date(s.last_check).toLocaleString("lt-LT")+
 " | Šaltiniai: "+(s.checked_sources||[]).length+
-" | Klaidos: "+(s.errors||[]).length;
+" | Klaidos: "+(s.errors||[]).length+
+(foreignCheck?
+" | Užsienio tikrinimas: "+
+new Date(foreignCheck).toLocaleString("lt-LT"):"")+
+" | Iš viso: "+records.length+
+(foreignError?" | Užsienio duomenys neatnaujinti":"");
 
 }catch(e){
 document.getElementById("status").textContent=
