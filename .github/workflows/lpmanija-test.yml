@@ -1,0 +1,45 @@
+
+name: LPManija Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lpmanija
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Test LPManija
+        run: |
+          python -u - <<'PY'
+          from lpmanija import check_lpmanija
+
+          source = {
+              "name": "LPManija",
+              "category_id": 29
+          }
+
+          records = check_lpmanija(source)
+
+          print("Is viso ploksteliu:", len(records))
+
+          for record in records[:10]:
+              print(record["artist"], "-", record["album"],
+                    record["price"], record["year"])
+          PY
