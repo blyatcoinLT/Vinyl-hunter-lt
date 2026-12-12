@@ -1,4 +1,3 @@
-
 [
   {
     "name": "Vinilo namai",
@@ -26,6 +25,13 @@
     "name": "LPManija",
     "url": "https://www.lpmanija.lt/vinilines-ploksteles/lp-lietuviskos/",
     "category_id": 29,
+    "country_group": "lt",
+    "type": "nauji",
+    "enabled": true
+  },
+  {
+    "name": "GreenLP",
+    "url": "https://greenlp.lt/",
     "country_group": "lt",
     "type": "nauji",
     "enabled": true
