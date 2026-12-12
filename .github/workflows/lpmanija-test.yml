@@ -8,13 +8,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: lpmanija
+  group: vinyl-hunter
   cancel-in-progress: false
 
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
 
     steps:
       - name: Checkout
@@ -25,21 +25,34 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Test LPManija
+      - name: Test LPManija Foreign
         run: |
           python -u - <<'PY'
-          from lpmanija import check_lpmanija
+          import json
+          from urllib.robotparser import RobotFileParser
+          from lpmanija import fetch, BASE, AGENT, get_price
 
-          source = {
-              "name": "LPManija",
-              "category_id": 29
-          }
+          robots = RobotFileParser()
+          robots.parse(fetch(BASE + "/robots.txt").splitlines())
 
-          records = check_lpmanija(source)
+          url = BASE + "/wp-json/wc/store/v1/products?category=33&stock_status=instock&per_page=100&page=1"
 
-          print("Is viso ploksteliu:", len(records))
+          if not robots.can_fetch(AGENT, url):
+              raise RuntimeError("Robots.txt riboja prieiga")
 
-          for record in records[:10]:
-              print(record["artist"], "-", record["album"],
-                    record["price"], record["year"])
+          products = json.loads(fetch(url))
+
+          print("Gauta produktu:", len(products))
+
+          available = [
+              p for p in products
+              if p.get("is_in_stock")
+              and p.get("is_purchasable")
+              and not p.get("is_on_backorder")
+          ]
+
+          print("Turimu ploksteliu:", len(available))
+
+          for p in available[:15]:
+              print(p["name"], "-", get_price(p), "EUR")
           PY
