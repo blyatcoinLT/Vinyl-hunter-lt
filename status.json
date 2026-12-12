@@ -1,13 +1,14 @@
 {
-  "last_check": "2026-12-12T12:01:15.570125+00:00",
-  "total_records": 459,
-  "new_records": 0,
-  "lithuanian_records": 459,
+  "last_check": "2026-12-12T13:13:10.759004+00:00",
+  "total_records": 678,
+  "new_records": 219,
+  "lithuanian_records": 678,
   "checked_sources": [
     "Vinilo namai",
     "Vinilo zona",
     "iMuzika",
-    "LPManija"
+    "LPManija",
+    "GreenLP"
   ],
   "errors": [],
   "mode": "live"
