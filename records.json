@@ -1,5 +1,23 @@
 [
   {
+    "id": "Vinilo namai:https://vinilonamai.lt/?product=ruta-prunskaitiene-ru_bass-laikas-time",
+    "artist": "RŪTA PRUNSKAITIENĖ / RU_BASS",
+    "album": "LAIKAS TIME",
+    "price": "45.00 €",
+    "price_value": 45.0,
+    "type": "nauji",
+    "label": "Nauja plokštelė",
+    "country_group": "lt",
+    "condition": "",
+    "sleeve_condition": "",
+    "year": "",
+    "record_label": "",
+    "source": "Vinilo namai",
+    "url": "https://vinilonamai.lt/?product=ruta-prunskaitiene-ru_bass-laikas-time",
+    "image": "https://vinilonamai.lt/wp-content/uploads/2026/12/LPER162-300x300.jpg",
+    "first_seen": "2026-12-12T04:09:10.711395+00:00"
+  },
+  {
     "id": "iMuzika:102006",
     "artist": "POLIARIZUOTI STIKLAI",
     "album": "GYVAI 1LP",
@@ -15,24 +33,6 @@
     "source": "iMuzika",
     "url": "https://www.imuzika.lt/lp/102006-poliarizuoti-stiklai-gyvai-1lp-2300000009415.html",
     "image": "https://www.imuzika.lt/61729-home_default/poliarizuoti-stiklai-gyvai-1lp.webp",
-    "first_seen": "2026-12-11T11:55:06.842614+00:00"
-  },
-  {
-    "id": "iMuzika:64317",
-    "artist": "ABUDU",
-    "album": "\"VIETOS PASAULY!!\" 2LP",
-    "price": "55.00 €",
-    "price_value": 55.0,
-    "type": "nauji",
-    "label": "Nauja plokštelė",
-    "country_group": "lt",
-    "condition": "",
-    "sleeve_condition": "",
-    "year": "",
-    "record_label": "",
-    "source": "iMuzika",
-    "url": "https://www.imuzika.lt/lp/64317-abudu-vietos-pasauly-2lp-1000000000610.html",
-    "image": "https://www.imuzika.lt/21762-home_default/abudu-vietos-pasauly-2lp.webp",
     "first_seen": "2026-12-11T11:55:06.842614+00:00"
   },
   {
@@ -3147,24 +3147,6 @@
     "source": "Vinilo namai",
     "url": "https://vinilonamai.lt/?product=rondo-nuo-provincijos-iki-rondo",
     "image": "https://vinilonamai.lt/wp-content/uploads/2025/10/LPNLT66-300x300.jpg",
-    "first_seen": "2026-12-10T20:28:24.655606+00:00"
-  },
-  {
-    "id": "Vinilo namai:https://vinilonamai.lt/?product=various-xx-amziaus-kaledos",
-    "artist": "VARIOUS",
-    "album": "XX AMŽIAUS KALĖDOS",
-    "price": "33.00 €",
-    "price_value": 33.0,
-    "type": "nauji",
-    "label": "Nauja plokštelė",
-    "country_group": "lt",
-    "condition": "",
-    "sleeve_condition": "",
-    "year": "",
-    "record_label": "",
-    "source": "Vinilo namai",
-    "url": "https://vinilonamai.lt/?product=various-xx-amziaus-kaledos",
-    "image": "https://vinilonamai.lt/wp-content/uploads/2025/12/IMG_0098-300x300.png",
     "first_seen": "2026-12-10T20:28:24.655606+00:00"
   },
   {
