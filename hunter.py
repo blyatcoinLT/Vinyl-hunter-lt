@@ -202,6 +202,9 @@ def check_html_source(source):
 
     return results
 def check_source(source):
+    if source["name"] == "GreenLP":
+        from greenlp import check_greenlp
+        return check_greenlp(source)
     if source["name"] == "LPManija":
         from lpmanija import check_lpmanija
         return check_lpmanija(source)
